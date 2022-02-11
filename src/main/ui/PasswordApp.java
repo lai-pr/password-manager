@@ -2,18 +2,24 @@ package ui;
 
 import model.PasswordInfo;
 import model.PasswordInfoList;
+
 import java.util.Scanner;
 
+// Password Manager application
 public class PasswordApp extends PasswordInfoList {
     private PasswordInfo passwordInfo;
     private String websiteName;
 
+    // EFFECTS: Instantiates the super class constructor
+    // assigns "" to websiteName,
+    // and class runPasswordApp method
     public PasswordApp() {
         super();
         websiteName = "";
         runPasswordApp();
     }
 
+    // EFFECTS: Takes input and calls appropriate methods
     public void runPasswordApp() {
         Scanner input = new Scanner(System.in);
         while (true) {
@@ -34,7 +40,7 @@ public class PasswordApp extends PasswordInfoList {
             } else if (command.equals("q")) {
                 System.out.println("Goodbye!");
                 break;
-            } else  {
+            } else {
                 System.out.println("Invalid input, try again");
             }
         }
@@ -51,6 +57,9 @@ public class PasswordApp extends PasswordInfoList {
         System.out.println("\tq -> Quit");
     }
 
+    // MODIFIES: this
+    // EFFECTS: Takes user input for website name, login id, username and password
+    // and adds this password information to the array list of the super class
     public void addPasswordInfo() {
         System.out.println("Enter the website's name whose password information you want to add");
         websiteNameInput();
@@ -60,6 +69,9 @@ public class PasswordApp extends PasswordInfoList {
         System.out.println("\n Password was successfully added");
     }
 
+    // MODIFIES: this
+    // EFFECTS: Takes user input for the website name and displays the password information for that website
+    // from the array list of the super class
     public void retrievePasswordInfo() {
         System.out.println("Enter the website's name whose password you want to retrieve");
         websiteNameInput();
@@ -70,6 +82,8 @@ public class PasswordApp extends PasswordInfoList {
         }
     }
 
+    // EFFECTS: Displays all the password information in the array list of the super class
+    // Displays "You have no passwords, enter a to add 1" if there are is no password information in the array list
     public void viewListOfPasswordInfo() {
         if (passwordInfoList.size() == 0) {
             System.out.println("You have no passwords, enter a to add 1");
@@ -80,6 +94,9 @@ public class PasswordApp extends PasswordInfoList {
         }
     }
 
+    // MODIFIES: this
+    // EFFECTS: Takes user input for the website name and removes the password information for that website
+    // from the array list of super class
     public void removePasswordInfo() {
         System.out.println("Enter the website's name whose password information you want to remove");
         websiteNameInput();
@@ -92,6 +109,9 @@ public class PasswordApp extends PasswordInfoList {
     }
 
 
+    // MODIFIES: this
+    // EFFECTS: Takes user input for the website name and then edits the password information for that website
+    // in the array list
     public void editPasswordInfo() {
         System.out.println("Enter the website's name whose details you want to edit");
         websiteNameInput();
@@ -108,6 +128,14 @@ public class PasswordApp extends PasswordInfoList {
         }
     }
 
+    // MODIFIES: this
+    // EFFECTS: Displays the password information for a given website name
+    public void retrieve(String websiteName) {
+        viewPasswordInfo(passwordInfoList.get(getIndexOfPasswordInfo(websiteName)));
+    }
+
+
+    // EFFECTS: Displays the website name, login id, username and password for a given passwordInfo
     public void viewPasswordInfo(PasswordInfo passwordInfo) {
         System.out.println("Website name: " + passwordInfo.getWebsiteName());
         System.out.println("Login ID: " + passwordInfo.getLoginID());
@@ -115,16 +143,16 @@ public class PasswordApp extends PasswordInfoList {
         System.out.println("Password: " + passwordInfo.getPassword());
     }
 
+    // MODIFIES: this
+    // EFFECTS: Takes user input for website name
     public void websiteNameInput() {
         Scanner websiteName = new Scanner(System.in);
         this.websiteName = websiteName.next();
         System.out.println();
     }
 
-    public void retrieve(String websiteName) {
-        viewPasswordInfo(passwordInfoList.get(getIndexOfPasswordInfo(websiteName)));
-    }
-
+    // MODIFIES: this
+    // EFFECTS: Takes user input for login id, username and password(computer generated or user's choice_
     public void takeInputForLoginUsernameAndPassword() {
         System.out.println("Enter login id");
         Scanner loginID = new Scanner(System.in);

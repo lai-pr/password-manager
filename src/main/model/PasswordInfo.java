@@ -23,12 +23,12 @@ public class PasswordInfo {
         for (int i = 0; i < n; i++) {
             int random = (int) (Math.random() * 3);
             if (random == 0) {
-                this.password += String.valueOf((int)(Math.random() * 10));
+                this.password += String.valueOf((int) (Math.random() * 10));
             } else if (random == 1) {
                 // Citation: https://stackoverflow.com/questions/20634031/generate-random-lower-case-letter-error
-                this.password += (char)('a' + Math.random() * ('z' - 'a' + 1));
+                this.password += (char) ('a' + Math.random() * ('z' - 'a' + 1));
             } else {
-                this.password += (char)('A' + Math.random() * ('Z' - 'A' + 1));
+                this.password += (char) ('A' + Math.random() * ('Z' - 'A' + 1));
             }
         }
     }
