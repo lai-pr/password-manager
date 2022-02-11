@@ -11,4 +11,12 @@ Although there are several password managers on the internet, most people (inclu
 <br>
 <br>
 - Why is this project of interest to you? <br>
-As a student, there are several websites that we need to create an account for. In such cases, I find computer generated passwords to be very secure and storing them safely to be highly convenient   
+As a student, there are several websites that we need to create an account for. In such cases, I find computer generated passwords to be very secure and storing them safely to be highly convenient
+
+## User Stories
+- As a user, I want to be able to generate passwords 
+- As a user, I want to be able to store a new password along with corresponding website, username and login id
+- As a user, I want to be able to see all my stored passwords 
+- As a user, I want to be able to search my password for a specific website
+- As a user, I want to be able to edit the password, username and login id for a website
+- As a user, I want to be able to delete a password
