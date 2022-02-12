@@ -17,7 +17,7 @@ class PasswordInfoListTest {
     public void testPasswordInfo() {
         assertEquals("", passwordInfoList.getWebsiteName());
         assertEquals("", passwordInfoList.getLoginID());
-        assertEquals("", passwordInfoList. getUsername());
+        assertEquals("", passwordInfoList.getUsername());
         assertEquals("", passwordInfoList.getPassword());
         assertEquals(0, passwordInfoList.size());
     }
