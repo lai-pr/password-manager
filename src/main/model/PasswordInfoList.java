@@ -48,5 +48,15 @@ public class PasswordInfoList extends PasswordInfo {
         return -1;
     }
 
+    // EFFECTS: Returns the size of the passwordInfoList
+    public int size() {
+        return passwordInfoList.size();
+    }
+
+    // EFFECTS: Returns the element at given index of passwordInfoLIst
+    public PasswordInfo get(int index) {
+        return passwordInfoList.get(index);
+    }
+
 
 }
