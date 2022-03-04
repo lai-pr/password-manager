@@ -1,9 +1,13 @@
 package model;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+import persistence.Writable;
+
 import java.util.ArrayList;
 
 // Represents a list of all user's PasswordInfo
-public class PasswordInfoList extends PasswordInfo {
+public class PasswordInfoList extends PasswordInfo implements Writable {
 
     protected ArrayList<PasswordInfo> passwordInfoList;
 
@@ -24,7 +28,7 @@ public class PasswordInfoList extends PasswordInfo {
     // passwordInfo is not a null object
     // MODIFIES: this
     // EFFECTS: Replaces the element at indexOfPasswordInfo index of passwordInfoList with passwordInfo
-    public void editPasswordInfo(int indexOfPasswordInfo, PasswordInfo passwordInfo) {
+    public void edit(int indexOfPasswordInfo, PasswordInfo passwordInfo) {
         passwordInfoList.set(indexOfPasswordInfo, passwordInfo);
     }
 
@@ -32,7 +36,7 @@ public class PasswordInfoList extends PasswordInfo {
     // REQUIRES: indexOfPasswordInfo >= 0 and < passwordInfoList.size()
     // MODIFIES: this
     // EFFECTS: removes the element at indexOfPasswordInfo index of passwordInfoLIst
-    public void removePasswordInfo(int indexOfPasswordInfo) {
+    public void remove(int indexOfPasswordInfo) {
         passwordInfoList.remove(indexOfPasswordInfo);
     }
 
@@ -58,5 +62,26 @@ public class PasswordInfoList extends PasswordInfo {
         return passwordInfoList.get(index);
     }
 
+    // EFFECTS: Returns the list of password info
+    public ArrayList<PasswordInfo> getPasswordInfoList() {
+        return passwordInfoList;
+    }
+
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject  json = new JSONObject();
+        json.put("Password Info List", passwordInfoListToJson());
+        return json;
+    }
+
+    // EFFECTS: returns passwordInfo in the passwordInfoList as a JSON Array
+    private JSONArray passwordInfoListToJson() {
+        JSONArray jsonArray = new JSONArray();
+        for (PasswordInfo passwordInfo : this.passwordInfoList) {
+            jsonArray.put(passwordInfo.toJson());
+        }
+        return jsonArray;
+    }
 
 }

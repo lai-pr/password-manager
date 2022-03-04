@@ -3,6 +3,8 @@ package model;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class PasswordInfoListTest {
@@ -20,6 +22,7 @@ class PasswordInfoListTest {
         assertEquals("", passwordInfoList.getUsername());
         assertEquals("", passwordInfoList.getPassword());
         assertEquals(0, passwordInfoList.size());
+        assertEquals(new ArrayList<PasswordInfo>(), passwordInfoList.getPasswordInfoList());
     }
 
     @Test
@@ -45,7 +48,7 @@ class PasswordInfoListTest {
     }
 
     @Test
-    public void testEditPasswordInfo() {
+    public void testEdit() {
         assertEquals(0, passwordInfoList.size());
         PasswordInfo passwordInfo = new PasswordInfo();
         passwordInfo.setWebsiteName("example website");
@@ -69,16 +72,16 @@ class PasswordInfoListTest {
         passwordInfoList.addPasswordInfo(passwordInfo3);
 
         assertEquals(passwordInfo2, passwordInfoList.get(1));
-        passwordInfoList.editPasswordInfo(1, passwordInfo);
+        passwordInfoList.edit(1, passwordInfo);
         assertEquals(passwordInfo, passwordInfoList.get(1));
 
         assertEquals(passwordInfo, passwordInfoList.get(0));
-        passwordInfoList.editPasswordInfo(0, passwordInfo3);
+        passwordInfoList.edit(0, passwordInfo3);
         assertEquals(passwordInfo3, passwordInfoList.get(0));
     }
 
     @Test
-    public void testRemovePasswordInfo() {
+    public void testRemove() {
         assertEquals(0, passwordInfoList.size());
         PasswordInfo passwordInfo = new PasswordInfo();
         passwordInfo.setWebsiteName("example website");
@@ -102,12 +105,12 @@ class PasswordInfoListTest {
         passwordInfoList.addPasswordInfo(passwordInfo3);
 
         assertEquals(3, passwordInfoList.size());
-        passwordInfoList.removePasswordInfo(2);
+        passwordInfoList.remove(2);
         assertEquals(2, passwordInfoList.size());
         assertEquals(passwordInfo, passwordInfoList.get(0));
         assertEquals(passwordInfo2, passwordInfoList.get(1));
 
-        passwordInfoList.removePasswordInfo(0);
+        passwordInfoList.remove(0);
         assertEquals(1, passwordInfoList.size());
         assertEquals(passwordInfo2, passwordInfoList.get(0));
     }

@@ -1,7 +1,10 @@
 package model;
 
+import org.json.JSONObject;
+import persistence.Writable;
+
 // Represents password information having a password, website name, login id and username
-public class PasswordInfo {
+public class PasswordInfo implements Writable {
     protected String websiteName;
     protected String loginID;
     protected String username;
@@ -63,5 +66,15 @@ public class PasswordInfo {
 
     public String getUsername() {
         return this.username;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("website name", this.websiteName);
+        json.put("login ID", this.loginID);
+        json.put("username", this.username);
+        json.put("password", this.password);
+        return json;
     }
 }

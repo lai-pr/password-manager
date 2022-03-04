@@ -2,20 +2,31 @@ package ui;
 
 import model.PasswordInfo;
 import model.PasswordInfoList;
+import persistence.JsonReader;
+import persistence.JsonWriter;
 
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.Scanner;
 
 // Password Manager application
-public class PasswordApp extends PasswordInfoList {
+public class PasswordApp {
+    private static final String JSON_STORE = "./data/passwordinfolist.java";
     private PasswordInfo passwordInfo;
     private String websiteName;
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
+    private PasswordInfoList passwordInfoList;
 
     // EFFECTS: Instantiates the super class constructor
     // assigns "" to websiteName,
     // and class runPasswordApp method
-    public PasswordApp() {
+    public PasswordApp() throws FileNotFoundException {
         super();
         websiteName = "";
+        passwordInfoList = new PasswordInfoList();
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
         runPasswordApp();
     }
 
@@ -27,22 +38,33 @@ public class PasswordApp extends PasswordInfoList {
             String command = input.next().toLowerCase();
             passwordInfo = new PasswordInfo();
             System.out.println();
-            if (command.equals("a")) {
-                addPasswordInfo();
-            } else if (command.equals("r")) {
-                retrievePasswordInfo();
-            } else if (command.equals("v")) {
-                viewListOfPasswordInfo();
-            } else if (command.equals("e")) {
-                editPasswordInfo();
-            } else if (command.equals("d")) {
-                removePasswordInfo();
-            } else if (command.equals("q")) {
+            if (command.equals("q")) {
                 System.out.println("Goodbye!");
                 break;
             } else {
-                System.out.println("Invalid input, try again");
+                processInput(command);
             }
+        }
+    }
+
+    // EFFECTS: Calls appropriate function based on user input
+    private void processInput(String command) {
+        if (command.equals("a")) {
+            addPasswordInfo();
+        } else if (command.equals("r")) {
+            retrievePasswordInfo();
+        } else if (command.equals("v")) {
+            viewListOfPasswordInfo();
+        } else if (command.equals("e")) {
+            editPasswordInfo();
+        } else if (command.equals("d")) {
+            removePasswordInfo();
+        } else if (command.equals("s")) {
+            savePasswordInfoList();
+        } else if (command.equals("l")) {
+            loadPasswordInfoList();
+        } else {
+            System.out.println("Invalid input, try again");
         }
     }
 
@@ -54,6 +76,8 @@ public class PasswordApp extends PasswordInfoList {
         System.out.println("\tv -> View all of your passwords");
         System.out.println("\te -> Edit password information");
         System.out.println("\td -> Delete password information");
+        System.out.println("\ts -> Save password information to file");
+        System.out.println("\tl -> Load password information from file");
         System.out.println("\tq -> Quit");
     }
 
@@ -65,7 +89,7 @@ public class PasswordApp extends PasswordInfoList {
         websiteNameInput();
         this.passwordInfo.setWebsiteName(this.websiteName);
         takeInputForLoginUsernameAndPassword();
-        addPasswordInfo(this.passwordInfo);
+        passwordInfoList.addPasswordInfo(this.passwordInfo);
         System.out.println("\n Password was successfully added");
     }
 
@@ -75,7 +99,7 @@ public class PasswordApp extends PasswordInfoList {
     public void retrievePasswordInfo() {
         System.out.println("Enter the website's name whose password you want to retrieve");
         websiteNameInput();
-        if (getIndexOfPasswordInfo(websiteName) == -1) {
+        if (passwordInfoList.getIndexOfPasswordInfo(websiteName) == -1) {
             System.out.println("Sorry, no password information exists for the website");
         } else {
             retrieve(this.websiteName);
@@ -86,9 +110,9 @@ public class PasswordApp extends PasswordInfoList {
     // Displays "You have no passwords, enter a to add 1" if there are is no password information in the array list
     public void viewListOfPasswordInfo() {
         if (passwordInfoList.size() == 0) {
-            System.out.println("You have no passwords, enter a to add 1");
+            System.out.println("You have no passwords, enter a to add");
         }
-        for (PasswordInfo passwordInfo : passwordInfoList) {
+        for (PasswordInfo passwordInfo : passwordInfoList.getPasswordInfoList()) {
             viewPasswordInfo(passwordInfo);
             System.out.println();
         }
@@ -100,10 +124,10 @@ public class PasswordApp extends PasswordInfoList {
     public void removePasswordInfo() {
         System.out.println("Enter the website's name whose password information you want to remove");
         websiteNameInput();
-        if (getIndexOfPasswordInfo(this.websiteName) == -1) {
+        if (passwordInfoList.getIndexOfPasswordInfo(this.websiteName) == -1) {
             System.out.println("Sorry, no password information exists for the website");
         } else {
-            removePasswordInfo(getIndexOfPasswordInfo(this.websiteName));
+            passwordInfoList.remove(passwordInfoList.getIndexOfPasswordInfo(this.websiteName));
         }
         System.out.println("\n Password information was successfully removed");
     }
@@ -115,7 +139,7 @@ public class PasswordApp extends PasswordInfoList {
     public void editPasswordInfo() {
         System.out.println("Enter the website's name whose details you want to edit");
         websiteNameInput();
-        if (getIndexOfPasswordInfo(websiteName) == -1) {
+        if (passwordInfoList.getIndexOfPasswordInfo(websiteName) == -1) {
             System.out.println("Sorry, no password information exists for the website");
         } else {
             System.out.println("The following are the previous password details: \n");
@@ -124,14 +148,14 @@ public class PasswordApp extends PasswordInfoList {
             System.out.println();
             System.out.println("Enter the new details \n");
             takeInputForLoginUsernameAndPassword();
-            editPasswordInfo(getIndexOfPasswordInfo(this.websiteName), this.passwordInfo);
+            passwordInfoList.edit(passwordInfoList.getIndexOfPasswordInfo(this.websiteName), this.passwordInfo);
         }
     }
 
     // MODIFIES: this
     // EFFECTS: Displays the password information for a given website name
     public void retrieve(String websiteName) {
-        viewPasswordInfo(passwordInfoList.get(getIndexOfPasswordInfo(websiteName)));
+        viewPasswordInfo(passwordInfoList.get(passwordInfoList.getIndexOfPasswordInfo(websiteName)));
     }
 
 
@@ -168,13 +192,37 @@ public class PasswordApp extends PasswordInfoList {
             System.out.println("Enter the length of generated password");
             Scanner length = new Scanner(System.in);
             String lengthString = length.next();
-            generatePassword(Integer.parseInt(lengthString));
-            System.out.println("Generated password: " + getPassword());
-            this.passwordInfo.setPassword(getPassword());
+            passwordInfoList.generatePassword(Integer.parseInt(lengthString));
+            System.out.println("Generated password: " + passwordInfoList.getPassword());
+            this.passwordInfo.setPassword(passwordInfoList.getPassword());
         } else {
             this.passwordInfo.setPassword(passwordString);
         }
         this.passwordInfo.setLoginID(loginIDString);
         this.passwordInfo.setUsername(usernameString);
     }
+
+    // EFFECTS: saves the PasswordInfoList to file
+    private void savePasswordInfoList() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(passwordInfoList);
+            jsonWriter.close();
+            System.out.println("Saved password information");
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write file: " + JSON_STORE);
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: loads PasswordInfolist from file
+    private void loadPasswordInfoList() {
+        try {
+            this.passwordInfoList = jsonReader.read();
+            System.out.println("Loaded password info list from " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_STORE);
+        }
+    }
+
 }
