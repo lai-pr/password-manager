@@ -20,3 +20,5 @@ As a student, there are several websites that we need to create an account for. 
 - As a user, I want to be able to search my password for a specific website
 - As a user, I want to be able to edit the password, username and login id for a website
 - As a user, I want to be able to delete a password
+- As a user, I want to be able to store my passwords to a file when I quit the application
+- As a user, I want to be able to load my stored passwords when I start the application
