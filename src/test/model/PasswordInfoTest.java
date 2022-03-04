@@ -25,5 +25,8 @@ public class PasswordInfoTest {
     public void testGeneratePassword() {
         passwordInfo.generatePassword(10);
         assertEquals(10, passwordInfo.getPassword().length());
+
+        passwordInfo.generatePassword(20);
+        assertEquals(20, passwordInfo.getPassword().length());
     }
 }

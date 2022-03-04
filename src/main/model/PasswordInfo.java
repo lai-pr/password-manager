@@ -23,7 +23,7 @@ public class PasswordInfo implements Writable {
     // MODIFIES: this
     // EFFECTS: Generates a random password of length n and stores it to the password field
     public void generatePassword(int n) {
-        password = "";
+        this.password = "";
         for (int i = 0; i < n; i++) {
             int random = (int) (Math.random() * 3);
             if (random == 0) {
