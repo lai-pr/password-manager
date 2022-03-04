@@ -6,6 +6,7 @@ import persistence.Writable;
 
 import java.util.ArrayList;
 
+// https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
 // Represents a list of all user's PasswordInfo
 public class PasswordInfoList extends PasswordInfo implements Writable {
 

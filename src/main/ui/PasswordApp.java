@@ -9,9 +9,10 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.Scanner;
 
+// Citation: https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
 // Password Manager application
 public class PasswordApp {
-    private static final String JSON_STORE = "./data/passwordinfolist.java";
+    private static final String JSON_STORE = "./data/passwordInfoList.json";
     private PasswordInfo passwordInfo;
     private String websiteName;
     private JsonWriter jsonWriter;

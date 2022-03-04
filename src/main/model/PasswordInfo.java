@@ -3,6 +3,7 @@ package model;
 import org.json.JSONObject;
 import persistence.Writable;
 
+// https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
 // Represents password information having a password, website name, login id and username
 public class PasswordInfo implements Writable {
     protected String websiteName;
