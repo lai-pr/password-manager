@@ -14,6 +14,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+// Citation: https://www.youtube.com/watch?v=Kmgo00avvEw
 // Password App (GUI Version)
 public class PasswordAppGUI implements ActionListener {
     private static final String JSON_STORE = "./data/passwordInfoList.json";
@@ -73,7 +74,7 @@ public class PasswordAppGUI implements ActionListener {
         frame.setVisible(true);
         frame.getContentPane().setBackground(Color.white);
 
-        ImageIcon icon = new ImageIcon("src/main/ui/passwordAppLogo.png");
+        ImageIcon icon = new ImageIcon("data/passwordAppLogo.png");
         frame.setIconImage(icon.getImage());
     }
 
@@ -86,7 +87,7 @@ public class PasswordAppGUI implements ActionListener {
         header.setLayout(new BorderLayout());
 
         JLabel label = new JLabel();
-        ImageIcon icon = new ImageIcon("src/main/ui/passwordAppLogo.png");
+        ImageIcon icon = new ImageIcon("data/passwordAppLogo.png");
         icon = new ImageIcon(icon.getImage().getScaledInstance(100, 100, Image.SCALE_SMOOTH));
         label.setText("Password App");
         label.setIcon(icon);
@@ -120,7 +121,7 @@ public class PasswordAppGUI implements ActionListener {
     }
 
     // MODIFIES: this, jbutton
-    // EFFECTS: Styles the jbutton
+    // EFFECTS: Styles the jbutton ands adds ActionListener
     public void styleOptions(JButton jbutton, JPanel options) {
         jbutton.setFont(new Font("Century Gothic", Font.BOLD, 25));
         jbutton.setFocusable(false);
@@ -158,6 +159,8 @@ public class PasswordAppGUI implements ActionListener {
         refresh();
     }
 
+    // MODIFIES: e
+    // EFFECTS: Handles events when a button with either delete or edit text field is pressed
     public void handleUncertainButtons(ActionEvent e) {
         if (((JButton)e.getSource()).getText().equals("delete")) {
             deletePassword(((JButton)e.getSource()));
@@ -191,6 +194,8 @@ public class PasswordAppGUI implements ActionListener {
         frame.getContentPane().repaint();
     }
 
+    // MODIFIES: this
+    // EFFECTS: displays all the passwords
     public void showPasswords() {
         allPasswords.setBounds(200, 350, 1500, 600);
         allPasswords.setLayout(new GridLayout(9, 1, 0, 0));
@@ -208,6 +213,8 @@ public class PasswordAppGUI implements ActionListener {
         frame.setVisible(true);
     }
 
+    // MODIFIES: this
+    // EFFECTS: Adds title for displaying the list of password info
     public void addTitle() {
         JPanel titles = new JPanel();
         titles.setLayout(new GridLayout(1, 5, 0, 0));
@@ -238,12 +245,16 @@ public class PasswordAppGUI implements ActionListener {
         allPasswords.add(titles);
     }
 
+    // MODIFIES: jlabel
+    // EFFECTS: styles jlabel
     public void displayTitle(JLabel jlabel) {
         jlabel.setFont(new Font("Consolas", Font.PLAIN, 30));
         jlabel.setForeground(Color.white);
         jlabel.setBackground(Color.black);
     }
 
+    // MODIFIES: this, passwordInfo
+    // EFFECTS: displays the password info for passwordInfo
     public void showPassword(PasswordInfo passwordInfo) {
         JPanel passwordPanel = new JPanel();
         passwordPanel.setLayout(new GridLayout(1, 5, 0, 0));
@@ -274,6 +285,8 @@ public class PasswordAppGUI implements ActionListener {
         panels.add(passwordPanel);
     }
 
+    // MODIFIES: jtextField, passwordPanel
+    // EFFECTS: styles jtextField and adds it to passwordPanel
     public void stylePasswordInfo(JTextField jtextField, JPanel passwordPanel) {
         jtextField.setBorder(BorderFactory.createEtchedBorder());
         jtextField.setCaretColor(Color.white);
@@ -282,12 +295,16 @@ public class PasswordAppGUI implements ActionListener {
         passwordPanel.add(jtextField);
     }
 
+    // MODIFIES: jtextField
+    // EFFECTS: styles jtextField
     public void display(JTextField jtextField) {
         jtextField.setFont(new Font("Consolas", Font.PLAIN, 18));
         jtextField.setForeground(Color.white);
         jtextField.setBackground(Color.black);
     }
 
+    // MODIFIES: passwordPanel
+    // EFFECTS: creates option menu for editing or deleting a particular password
     public void optionsPasswordPanel(JPanel passwordPanel) {
         JPanel options = new JPanel();
         options.setBackground(Color.black);
@@ -306,6 +323,8 @@ public class PasswordAppGUI implements ActionListener {
         passwordPanel.add(options);
     }
 
+    // MODIFIES: jbutton
+    // EFFECTS: styles jbutton
     public void styleOptionButtonsPasswordPanel(JButton jbutton) {
         jbutton.setBackground(Color.black);
         jbutton.setForeground(Color.white);
@@ -315,6 +334,8 @@ public class PasswordAppGUI implements ActionListener {
         jbutton.addActionListener(this);
     }
 
+    // MODIFIES: this
+    // EFFECTS: adds password graphics to a list of password graphics
     public void addPassword() {
         JPanel addPasswordPanel = new JPanel();
         addPasswordPanel.setLayout(new GridLayout(1, 5, 0, 0));
@@ -345,6 +366,8 @@ public class PasswordAppGUI implements ActionListener {
         allPasswords.setVisible(true);
     }
 
+    // MODIFIES: jtextField, addPasswordPanel
+    // EFFECTS: styles jtextField and adds it to addPasswordPanel
     public void styleAddedPasswordInfo(JTextField jtextField, JPanel addPasswordPanel) {
         jtextField.setBorder(BorderFactory.createEtchedBorder());
         jtextField.setCaretColor(Color.white);
@@ -352,6 +375,8 @@ public class PasswordAppGUI implements ActionListener {
         addPasswordPanel.add(jtextField);
     }
 
+    // MODIFIES: this
+    // EFFECTS: provides options after user edits a passwordInfo
     public JPanel optionsForAddedPasswordInfo() {
         JPanel options = new JPanel();
         options.setBackground(Color.black);
@@ -374,6 +399,8 @@ public class PasswordAppGUI implements ActionListener {
         return options;
     }
 
+    // MODIFIES: jbutton
+    // EFFECTS: styles jbutton and adds ActionListener
     public void styleOptionsForAddedPasswordInfo(JButton jbutton) {
         jbutton.setBackground(Color.black);
         jbutton.setForeground(Color.white);
@@ -383,6 +410,8 @@ public class PasswordAppGUI implements ActionListener {
         jbutton.addActionListener(this);
     }
 
+    // MODIFIES: this
+    // EFFECTS: assigns 15 as JTextField to generateLength
     public void generateLength() {
         generateLength = new JTextField("15");
         generateLength.setBorder(BorderFactory.createEtchedBorder());
@@ -390,6 +419,8 @@ public class PasswordAppGUI implements ActionListener {
         display(generateLength);
     }
 
+    // MODIFIES: this
+    // EFFECTS: saves current password info
     public void savePassword() {
         PasswordInfo passwordInfo = new  PasswordInfo();
         passwordInfo.setWebsiteName(websiteName.getText());
@@ -405,6 +436,8 @@ public class PasswordAppGUI implements ActionListener {
         showPasswords();
     }
 
+    // MODIFIES: this
+    // EFFECTS: saves passwordInfoList to file
     public void saveToFile() {
         try {
             jsonWriter.open();
@@ -424,6 +457,8 @@ public class PasswordAppGUI implements ActionListener {
         }
     }
 
+    // MODIFIES: this, jbutton
+    // EFFECTS: deletes current password
     public void deletePassword(JButton jbutton) {
         password(jbutton);
         passwordInfoList.remove(passwordInfoList.getIndexOfPasswordInfo(passwordInfo.getWebsiteName()));
@@ -434,15 +469,19 @@ public class PasswordAppGUI implements ActionListener {
         showPasswords();
     }
 
-    public void password(JButton button) {
+    // MODIFIES: this, jbutton
+    // EFFECTS: finds which passwordInfo was selected when a particular button for pressed
+    public void password(JButton jbutton) {
         for (int i = 0; i < panels.size(); i++) {
-            if (panels.get(i).equals(button.getParent().getParent())) {
+            if (panels.get(i).equals(jbutton.getParent().getParent())) {
                 passwordInfo = passwordInfoList.get(i);
                 break;
             }
         }
     }
 
+    // MODIFIES: this, jbutton
+    // EFFECTS: allows editing current password
     public void editPassword(JButton jbutton) {
         Component[] components = jbutton.getParent().getParent().getComponents();
         int i = 1;
@@ -471,11 +510,15 @@ public class PasswordAppGUI implements ActionListener {
         refresh();
     }
 
+    // MODIFIES: jbutton
+    // EFFECTS: replaces the options menu for current passwordInfo
     public void changeButtonEdit(JButton jbutton) {
         jbutton.getParent().getParent().add(optionsForEditPasswordInfo());
         jbutton.getParent().getParent().remove(jbutton.getParent());
     }
 
+    // MODIFIES: this
+    // EFFECTS: creates new options when the user chooses to edit a passwordInfo
     public JPanel optionsForEditPasswordInfo() {
         JPanel options = new JPanel();
         options.setBackground(Color.black);
@@ -498,6 +541,8 @@ public class PasswordAppGUI implements ActionListener {
         return options;
     }
 
+    // MODIFIES: jbutton
+    // EFFECTS: styles jbutton
     public void styleEditPasswordInfo(JButton jbutton) {
         jbutton.setBackground(Color.black);
         jbutton.setForeground(Color.white);
@@ -507,12 +552,16 @@ public class PasswordAppGUI implements ActionListener {
         jbutton.addActionListener(this);
     }
 
+    // MODIFIES: this
+    // EFFECTS: generates a password ane updates the graphic field to display the generated password
     public void generatePasswordInfo() {
         passwordInfo = new PasswordInfo();
         passwordInfo.generatePassword(Integer.parseInt(generateLength.getText()));
         password.setText(passwordInfo.getPassword());
     }
 
+    // MODIFIES: this
+    // EFFECTS: edits current PasswordInfo in passwordInfoList
     private void editPasswordInfo() {
         passwordInfo = passwordInfoList.get(passwordInfoList.getIndexOfPasswordInfo(websiteName.getText()));
         passwordInfo.setWebsiteName(websiteName.getText());
