@@ -31,3 +31,34 @@ Password of length 15 generated <br>
 New password added for reddit.com <br>
 Password edited for earth.com <br>
 Password deleted for gradescope <br>
+
+## Phase 4: Task 3
+### Reflection on Current Design
+The current design on my project has several drawbacks. However, there are a <br>
+few aspects of the current design that I think are implemented very well. Firstly, <br>
+each class in the project represents only on specific concept. For example, the <br>
+PasswordInfo class has fields and methods related to a single password and has <br>
+nothing to do with a list. Similarly, the PasswordInfoList is centered around <br>
+management of the list of PasswordInfo. Furthermore, PasswordApp class works <br>
+exclusively on CUI whereas PasswordAppGUI works exclusively on GUI. <br>
+In other words, the current design implements high cohesion <br>
+<br>
+However, high coupling is one of the major drawbacks of the current design. <br>
+Changing the implementation of one of the methods in PasswordInfoList can <br>
+can have a major impact on the implementation details of PasswordAppGUI <br> 
+class. Currently, a change in one of the methods within the PasswordAppGUI <br>
+causes a domino effect and requires changes in almost every method. 
+### Improvements
+Currently, the PasswordAppGUI and PasswordApp has an association relation <br>
+with PasswordInfo and PasswordInfoList classes. I think that if I change the <br>
+association relationship into an extends relationship, it would reduce the <br>
+complexity of the class.<br>
+Furthermore, in order to reduce the coupling, I could design the PasswordInfoList <br>
+in such a way that adding a password into a list using gui would become much <br>
+easier and would require fewer methods (and thus less changes of high <br> 
+coupling). At the beginning of the building the project, the methods in <br>
+PasswordInfoList were implemented in accordance to its use in CUI version of <br>
+the program. However, the GUI version has its own requirements which are <br>
+currently suited using helper methods, but these requirements can now be met <br>
+by changing the implementation of methods for adding, deleting and editing in <br>
+the PasswordAppList class.
