@@ -35,6 +35,7 @@ public class PasswordInfo implements Writable {
                 this.password += (char) ('A' + Math.random() * ('Z' - 'A' + 1));
             }
         }
+        EventLog.getInstance().logEvent(new Event("Password of length " + n + " generated"));
     }
 
     public void setPassword(String password) {

@@ -1,5 +1,6 @@
 package persistence;
 
+import model.EventLog;
 import model.PasswordInfo;
 import model.PasswordInfoList;
 import org.json.JSONArray;

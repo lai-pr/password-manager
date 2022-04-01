@@ -23,6 +23,7 @@ public class PasswordInfoList extends PasswordInfo implements Writable {
     // Adds the given passwordInfo into the array list passwordInfoList
     public void addPasswordInfo(PasswordInfo passwordInfo) {
         passwordInfoList.add(passwordInfo);
+        EventLog.getInstance().logEvent(new Event("New password added for " + passwordInfo.getWebsiteName()));
     }
 
     // REQUIRES: indexOfPasswordInfo >=0 and < passwordInfoList.size() and
@@ -31,6 +32,7 @@ public class PasswordInfoList extends PasswordInfo implements Writable {
     // EFFECTS: Replaces the element at indexOfPasswordInfo index of passwordInfoList with passwordInfo
     public void edit(int indexOfPasswordInfo, PasswordInfo passwordInfo) {
         passwordInfoList.set(indexOfPasswordInfo, passwordInfo);
+        EventLog.getInstance().logEvent(new Event("Password edited for " + passwordInfo.getWebsiteName()));
     }
 
 
@@ -38,6 +40,8 @@ public class PasswordInfoList extends PasswordInfo implements Writable {
     // MODIFIES: this
     // EFFECTS: removes the element at indexOfPasswordInfo index of passwordInfoLIst
     public void remove(int indexOfPasswordInfo) {
+        EventLog.getInstance().logEvent(new Event("Password deleted for "
+                + passwordInfoList.get(indexOfPasswordInfo).getWebsiteName()));
         passwordInfoList.remove(indexOfPasswordInfo);
     }
 

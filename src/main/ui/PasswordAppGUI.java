@@ -1,5 +1,7 @@
 package ui;
 
+import model.Event;
+import model.EventLog;
 import model.PasswordInfo;
 import model.PasswordInfoList;
 import persistence.JsonReader;
@@ -7,8 +9,7 @@ import persistence.JsonWriter;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
+import java.awt.event.*;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -59,7 +60,16 @@ public class PasswordAppGUI implements ActionListener {
         frame.add(createHeader());
 
         createOptions();
-
+        WindowListener listener = new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                System.out.println("Event logs");
+                for (Event event: EventLog.getInstance()) {
+                    System.out.println(event.getDescription());
+                }
+            }
+        };
+        frame.addWindowListener(listener);
         frame.setVisible(true);
     }
 
@@ -563,11 +573,12 @@ public class PasswordAppGUI implements ActionListener {
     // MODIFIES: this
     // EFFECTS: edits current PasswordInfo in passwordInfoList
     private void editPasswordInfo() {
-        passwordInfo = passwordInfoList.get(passwordInfoList.getIndexOfPasswordInfo(websiteName.getText()));
-        passwordInfo.setWebsiteName(websiteName.getText());
-        passwordInfo.setUsername(username.getText());
-        passwordInfo.setLoginID(loginID.getText());
-        passwordInfo.setPassword(password.getText());
+        PasswordInfo localPasswordInfo = new PasswordInfo();
+        localPasswordInfo.setWebsiteName(websiteName.getText());
+        localPasswordInfo.setUsername(username.getText());
+        localPasswordInfo.setLoginID(loginID.getText());
+        localPasswordInfo.setPassword(password.getText());
+        passwordInfoList.edit(passwordInfoList.getIndexOfPasswordInfo(websiteName.getText()), localPasswordInfo);
         allPasswords.removeAll();
         allPasswords.revalidate();
         allPasswords.repaint();

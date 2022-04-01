@@ -22,3 +22,12 @@ As a student, there are several websites that we need to create an account for. 
 - As a user, I want to be able to delete a password
 - As a user, I want to be able to store my passwords to a file when I quit the application
 - As a user, I want to be able to load my stored passwords when I start the application
+
+## Phase 4: Task 2
+New password added for duckduckgo.com <br>
+New password added for gradescope <br>
+New password added for earth.com <br>
+Password of length 15 generated <br>
+New password added for reddit.com <br>
+Password edited for earth.com <br>
+Password deleted for gradescope <br>
