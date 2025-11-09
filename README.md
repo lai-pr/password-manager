@@ -1,4 +1,4 @@
-# My Personal Project - Password Manager (CPSC 210 Project)
+Password Manager
 
 ## Project Description
 
